@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendari — Girona Run Club</title>
+    <meta
+      name="description"
+      content="Calendari d’entrenaments, nivells i rutes."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Saltar al contingut</a>
+
+    <!-- HEADER (sobre la foto) -->
+    <header class="site-header">
+      <div class="container">
+        <div
+          class="header-bar"
+          role="navigation"
+          aria-label="Navegació principal"
+        >
+          <a class="brand" href="index.html" aria-label="Anar a l'inici">
+            <img
+              class="brand-logo"
+              src="assets/icon/logo-girona-run-club1.svg"
+              alt="Girona Run Club"
+            />
+          </a>
+
+          <nav class="nav" aria-label="Seccions">
+            <ul class="nav-list">
+              <li>
+                <a href="calendari.html" class="nav-link" aria-current="page"
+                  >Entrenaments</a
+                >
+              </li>
+              <li><a href="comunitat.html" class="nav-link">Comunitat</a></li>
+              <li><a href="club.html" class="nav-link">Club</a></li>
+              <li><a href="#" class="nav-link">Inscripció</a></li>
+            </ul>
+          </nav>
+
+          <a class="btn btn-light header-cta" href="#footer">Contacte</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO amb foto de fons -->
+      <section
+        class="page-hero page-hero--calendari"
+        aria-labelledby="page-title"
+      >
+        <h2 id="calendar-title" class="sr-only">Calendari</h2>
+        <div class="container">
+          <div class="page-hero-inner">
+            <h1 id="font-title">Calendari</h1>
+            <p>
+              Consulta els entrenaments setmanals, els nivells i les rutes. Tot
+              clar i organitzat perquè només t’hagis de preocupar de córrer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contingut de pàgina -->
+      <section class="page">
+        <div class="container">
+          <section
+            class="calendar-section"
+            aria-labelledby="calendar-title"
+            id="calendari"
+          >
+            <h1 id="page-title" class="sr-only">Calendari</h1>
+            <!-- Caixa del calendari (recuadre gris) -->
+            <div class="calendar-wrap" id="calendarWrap">
+              <div class="calendar-head">
+                <button
+                  class="cal-nav"
+                  type="button"
+                  id="prevMonth"
+                  aria-label="Mes anterior"
+                >
+                  ‹
+                </button>
+                <p class="cal-month" id="monthLabel" aria-live="polite"></p>
+                <button
+                  class="cal-nav"
+                  type="button"
+                  id="nextMonth"
+                  aria-label="Mes següent"
+                >
+                  ›
+                </button>
+              </div>
+
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Dl</span><span>Dt</span><span>Dc</span><span>Dj</span
+                ><span>Dv</span><span>Ds</span><span>Dg</span>
+              </div>
+
+              <div
+                class="cal-grid"
+                id="calendarGrid"
+                role="grid"
+                aria-label="Calendari mensual"
+              ></div>
+            </div>
+
+            <!-- Filtres (Ruta / Trail / Cross / Atletisme) -->
+            <form class="calendar-controls" aria-label="Filtres d'entrenament">
+              <button
+                class="filter-btn"
+                type="button"
+                data-type="ruta"
+                aria-pressed="false"
+              >
+                Ruta
+              </button>
+              <button
+                class="filter-btn is-active"
+                type="button"
+                data-type="trail"
+                aria-pressed="true"
+              >
+                Trail
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-type="cross"
+                aria-pressed="false"
+              >
+                Cross
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-type="atletisme"
+                aria-pressed="false"
+              >
+                Atletisme
+              </button>
+            </form>
+
+            <!-- Switch N1 / N2 -->
+            <div class="level-switch" role="group" aria-label="Nivell">
+              <button
+                class="level-option is-active"
+                type="button"
+                data-level="n1"
+                aria-pressed="true"
+              >
+                Principiant (N1)
+              </button>
+              <button
+                class="level-option"
+                type="button"
+                data-level="n2"
+                aria-pressed="false"
+              >
+                (N2) Avançat
+              </button>
+              <span class="level-pill" aria-hidden="true"></span>
+            </div>
+          </section>
+          <!-- Carrega el JS del calendari -->
+          <script src="js/calendar.js"></script>
+        </div>
+      </section>
+      <!-- ACTIVITATS (carousel horitzontal) -->
+      <section class="activities" aria-labelledby="activities-title">
+        <h2 class="activities-title" id="activities-title">Activitats</h2>
+
+        <section class="activities-carousel" aria-label="Resum d'activitats">
+          <div class="activities-track" id="activitiesTrack">
+            <!-- PÀGINA 1 -->
+            <div class="activities-page">
+              <div class="activities-grid">
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DILL</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">16</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Demà, a les 07:15</h3>
+                    <p class="activity-strong">
+                      <strong>Tècnica + drills (N1–N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Escalfament, mobilitat i treball de peus/postura a la
+                      Devesa. 45–50’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DILL</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">16</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Demà, a les 19:00</h3>
+                    <p class="activity-strong">
+                      <strong>Sèries curtes a la Devesa (N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      12×200 m + recuperació curta. Punt: Font del Lledó. 60’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DT</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">17</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dimarts, a les 18:30</h3>
+                    <p class="activity-strong">
+                      <strong>Força específica per corredors (N1–N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Goma + core + exercicis de peu. Espai: Parc del Migdia.
+                      50’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DM</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">18</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dimecres, a les 19:00</h3>
+                    <p class="activity-strong">
+                      <strong>Cadència i ritmes suaus (N1)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Roda fàcil pel riu Onyar, controlant pas i respiració. 6–7
+                      km.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- PÀGINA 2 -->
+            <div class="activities-page">
+              <div class="activities-grid">
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DJ</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">19</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dijous, a les 19:15</h3>
+                    <p class="activity-strong">
+                      <strong>Rodatge progressiu (N1–N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Devesa: 20’ suau + 15’ progressiu + tornada. 7–9 km.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DV</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">20</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Divendres, a les 18:45</h3>
+                    <p class="activity-strong">
+                      <strong>Cross: intervals al parc (N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      8×1’ fort / 1’ suau a terra. Punt: Parc de la Devesa. 55’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DS</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">21</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dissabte, a les 09:00</h3>
+                    <p class="activity-strong">
+                      <strong>Atletisme: pista + rectes (N1–N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Tècnica + 6×80 m progressius. Pista / zona plana. 60’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DG</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">22</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Diumenge, a les 09:00</h3>
+                    <p class="activity-strong">
+                      <strong>Recuperació activa (N1)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Trot molt suau + estiraments guiats. Punt: Pont de Pedra.
+                      45’.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- PÀGINA 3 -->
+            <div class="activities-page">
+              <div class="activities-grid">
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DILL</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">23</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dilluns, a les 07:15</h3>
+                    <p class="activity-strong">
+                      <strong>Mobilitat + activació (N1)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Maluc, turmell, core i activació de trepitjada. Sessió
+                      express 35’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DT</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">24</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dimarts, a les 19:00</h3>
+                    <p class="activity-strong">
+                      <strong>Tempo controlat (N1–N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      10’ suau + 3×8’ tempo + 2’ rec + tornada. Zona Onyar. 70’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DM</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">25</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dimecres, a les 19:00</h3>
+                    <p class="activity-strong">
+                      <strong>Trail: rutes i orientació (N1–N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      Ruta guiada amb punts de navegació simples. Gavarres. 75’.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="activity-date">
+                    <span class="dow">DJ</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                    <span class="daynum">26</span>
+                  </div>
+                  <div class="activity-body">
+                    <h3 class="activity-time">Dijous, a les 19:15</h3>
+                    <p class="activity-strong">
+                      <strong>Sèries llargues (N2)</strong>
+                    </p>
+                    <p class="activity-text">
+                      4×1 km ritme 10K + 2’ rec. Zona plana (Devesa/Onyar). 70’.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Punts (pàgines) -->
+        <nav class="activities-dots" aria-label="Paginació d'activitats">
+          <button
+            class="activities-dot is-active"
+            type="button"
+            aria-label="Pàgina 1"
+            aria-current="true"
+          ></button>
+          <button
+            class="activities-dot"
+            type="button"
+            aria-label="Pàgina 2"
+          ></button>
+          <button
+            class="activities-dot"
+            type="button"
+            aria-label="Pàgina 3"
+          ></button>
+        </nav>
+      </section>
+      <script src="js/activities.js"></script>
+      <!-- CTA -->
+      <section class="cta" aria-label="Crida a l'acció">
+        <div class="container">
+          <div class="cta-box">
+            <div class="cta-text">
+              <h2 class="cta-title">Fes el primer pas:</h2>
+              <h2 class="cta-title">Prova-ho sense compromís.</h2>
+            </div>
+
+            <a class="cta-btn" href="#" aria-label="Anar a inscripció">
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a
+            class="footer-logo"
+            href="index.html"
+            aria-label="Tornar a l'inici"
+          >
+            <img
+              class="footer-logo-img"
+              src="assets/icon/logo-girona-run-club.svg"
+              alt="Girona Run Club"
+            />
+          </a>
+
+          <nav class="footer-social" aria-label="Xarxes socials">
+            <a class="social-btn" href="#" aria-label="YouTube">
+              <img class="icon" src="assets/icon/youtube.svg" alt="" />
+            </a>
+            <a class="social-btn" href="#" aria-label="Instagram">
+              <img class="icon" src="assets/icon/instagram.svg" alt="" />
+            </a>
+            <a class="social-btn" href="#" aria-label="Twitter">
+              <img class="icon" src="assets/icon/twitter.svg" alt="" />
+            </a>
+          </nav>
+        </div>
+
+        <nav class="footer-nav" aria-label="Enllaços del peu">
+          <div class="footer-col">
+            <h3 class="footer-title">Entrenaments</h3>
+            <ul class="footer-links">
+              <li><a href="calendari.html#calendari">Calendari</a></li>
+              <li><a href="calendari.html#nivells">Nivells</a></li>
+              <li><a href="calendari.html#rutes">Rutes</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-title">Mètode</h3>
+            <ul class="footer-links">
+              <li><a href="comunitat.html#pilars">Els 6 pilars</a></li>
+              <li>
+                <a href="comunitat.html#exemple-setmana"
+                  >Exemple d’una setmana</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-title">Club</h3>
+            <ul class="footer-links">
+              <li><a href="club.html#quisom">Qui som?</a></li>
+              <li><a href="club.html#coaches">Coaches</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-title">Inscripció</h3>
+            <ul class="footer-links">
+              <li><a href="comunitat.html#plans">Plans i preus</a></li>
+              <li><a href="comunitat.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="container footer-legal">
+        <a href="avis-legal.html">Avís legal</a>
+        <a href="cookies.html">Política de cookies</a>
+        <a href="privacitat.html">Política de privacitat</a>
+        <a href="accessibilitat.html">Accessibilitat</a>
+      </div>
+    </footer>
+  </body>
+</html>
